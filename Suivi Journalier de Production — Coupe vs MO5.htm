@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<!-- saved from url=(0086)file:///Users/01zeroone01/Downloads/Suivi_Journalier_de_Production___Coupe_vs_MO5.html -->
+<html lang="fr" class="light"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Suivi Journalier de Production — Coupe vs MO5</title>
+
+    <!-- iOS PWA Meta Tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Coupe vs MO5">
+    <meta name="theme-color" content="#0C1445">
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+    <link href="./Suivi Journalier de Production — Coupe vs MO5_files/css2" rel="stylesheet">
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="./Suivi Journalier de Production — Coupe vs MO5_files/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com/"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#070B2A',
+                            900: '#0C1445',
+                            800: '#0F3B89',
+                            700: '#1D4ED8',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- SheetJS (Excel Import/Export) -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+
+    <!-- Chart.js & DataLabels Plugin -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* iOS Safe Area Support */
+        .pb-safe {
+            padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 0.5rem);
+        }
+        .main-bottom-pad {
+            padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 5.5rem);
+        }
+        @media (min-width: 1024px) {
+            .main-bottom-pad {
+                padding-bottom: 2.5rem;
+            }
+        }
+
+        /* Smooth Progress Bar */
+        .progress-fill {
+            transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Drag & Drop Active */
+        .drop-active {
+            border-color: #0F3B89 !important;
+            background-color: rgba(15, 59, 137, 0.06) !important;
+            transform: scale(1.01);
+        }
+        .dark .drop-active {
+            border-color: #3B82F6 !important;
+            background-color: rgba(59, 130, 246, 0.12) !important;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.45);
+            border-radius: 9999px;
+        }
+
+        /* Tabular numbers for crisp alignment */
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Print / PDF Rules */
+        @media print {
+            header .no-print, nav, #toast-container, .no-print {
+                display: none !important;
+            }
+            body {
+                background: #ffffff !important;
+                color: #0f172a !important;
+            }
+            main {
+                padding: 0 !important;
+                max-width: 100% !important;
+            }
+            .print-avoid-break {
+                break-inside: avoid;
+            }
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Inter, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-x-0{left:0px;right:0px}.bottom-0{bottom:0px}.left-3{left:0.75rem}.right-4{right:1rem}.top-0{top:0px}.top-1\/2{top:50%}.top-4{top:1rem}.z-30{z-index:30}.z-50{z-index:50}.mx-1{margin-left:0.25rem;margin-right:0.25rem}.mx-auto{margin-left:auto;margin-right:auto}.mb-0\.5{margin-bottom:0.125rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mr-1{margin-right:0.25rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-1\.5{margin-top:0.375rem}.mt-2{margin-top:0.5rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-1\.5{height:0.375rem}.h-11{height:2.75rem}.h-16{height:4rem}.h-6{height:1.5rem}.h-72{height:18rem}.h-9{height:2.25rem}.h-full{height:100%}.w-11{width:2.75rem}.w-6{width:1.5rem}.w-9{width:2.25rem}.w-\[calc\(100\%-2rem\)\]{width:calc(100% - 2rem)}.w-full{width:100%}.min-w-0{min-width:0px}.min-w-\[200px\]{min-width:200px}.max-w-7xl{max-width:80rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.flex-shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-6{gap:1.5rem}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px * var(--tw-divide-y-reverse))}.divide-slate-200 > :not([hidden]) ~ :not([hidden]){--tw-divide-opacity:1;border-color:rgb(226 232 240 / var(--tw-divide-opacity, 1))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.rounded-t-xl{border-top-left-radius:0.75rem;border-top-right-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-t{border-top-width:1px}.border-t-2{border-top-width:2px}.border-dashed{border-style:dashed}.border-blue-200{--tw-border-opacity:1;border-color:rgb(191 219 254 / var(--tw-border-opacity, 1))}.border-blue-200\/80{border-color:rgb(191 219 254 / 0.8)}.border-blue-400{--tw-border-opacity:1;border-color:rgb(96 165 250 / var(--tw-border-opacity, 1))}.border-red-200{--tw-border-opacity:1;border-color:rgb(254 202 202 / var(--tw-border-opacity, 1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-200\/90{border-color:rgb(226 232 240 / 0.9)}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-transparent{border-color:transparent}.border-white\/10{border-color:rgb(255 255 255 / 0.1)}.border-white\/15{border-color:rgb(255 255 255 / 0.15)}.border-navy-800\/30{border-color:rgb(15 59 137 / 0.3)}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255 / var(--tw-bg-opacity, 1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-navy-800{--tw-bg-opacity:1;background-color:rgb(15 59 137 / var(--tw-bg-opacity, 1))}.bg-navy-800\/10{background-color:rgb(15 59 137 / 0.1)}.bg-navy-900{--tw-bg-opacity:1;background-color:rgb(12 20 69 / var(--tw-bg-opacity, 1))}.bg-red-50{--tw-bg-opacity:1;background-color:rgb(254 242 242 / var(--tw-bg-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/10{background-color:rgb(255 255 255 / 0.1)}.bg-white\/15{background-color:rgb(255 255 255 / 0.15)}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.bg-blue-50\/90{background-color:rgb(239 246 255 / 0.9)}.bg-emerald-100\/90{background-color:rgb(209 250 229 / 0.9)}.bg-red-100{--tw-bg-opacity:1;background-color:rgb(254 226 226 / var(--tw-bg-opacity, 1))}.bg-red-100\/90{background-color:rgb(254 226 226 / 0.9)}.bg-slate-50\/70{background-color:rgb(248 250 252 / 0.7)}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.pl-8{padding-left:2rem}.pr-3{padding-right:0.75rem}.pt-1\.5{padding-top:0.375rem}.pt-2{padding-top:0.5rem}.pt-5{padding-top:1.25rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.text-blue-100{--tw-text-opacity:1;color:rgb(219 234 254 / var(--tw-text-opacity, 1))}.text-blue-200{--tw-text-opacity:1;color:rgb(191 219 254 / var(--tw-text-opacity, 1))}.text-blue-200\/75{color:rgb(191 219 254 / 0.75)}.text-blue-200\/80{color:rgb(191 219 254 / 0.8)}.text-blue-300{--tw-text-opacity:1;color:rgb(147 197 253 / var(--tw-text-opacity, 1))}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}.text-navy-800{--tw-text-opacity:1;color:rgb(15 59 137 / var(--tw-text-opacity, 1))}.text-navy-900{--tw-text-opacity:1;color:rgb(12 20 69 / var(--tw-text-opacity, 1))}.text-red-700{--tw-text-opacity:1;color:rgb(185 28 28 / var(--tw-text-opacity, 1))}.text-red-700\/80{color:rgb(185 28 28 / 0.8)}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70 / var(--tw-text-opacity, 1))}.text-navy-950{--tw-text-opacity:1;color:rgb(7 11 42 / var(--tw-text-opacity, 1))}.text-red-800{--tw-text-opacity:1;color:rgb(153 27 27 / var(--tw-text-opacity, 1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-\[0_-4px_20px_rgba\(0\2c 0\2c 0\2c 0\.06\)\]{--tw-shadow:0 -4px 20px rgba(0,0,0,0.06);--tw-shadow-colored:0 -4px 20px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur-xl{--tw-backdrop-blur:blur(24px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-200{transition-duration:200ms}.hover\:border-navy-800:hover{--tw-border-opacity:1;border-color:rgb(15 59 137 / var(--tw-border-opacity, 1))}.hover\:bg-blue-700:hover{--tw-bg-opacity:1;background-color:rgb(29 78 216 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.hover\:bg-white\/20:hover{background-color:rgb(255 255 255 / 0.2)}.hover\:bg-white\/5:hover{background-color:rgb(255 255 255 / 0.05)}.hover\:bg-blue-50\/70:hover{background-color:rgb(239 246 255 / 0.7)}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-navy-800:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(15 59 137 / var(--tw-ring-opacity, 1))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.dark\:divide-slate-800:is(.dark *) > :not([hidden]) ~ :not([hidden]){--tw-divide-opacity:1;border-color:rgb(30 41 59 / var(--tw-divide-opacity, 1))}.dark\:border-blue-900\/50:is(.dark *){border-color:rgb(30 58 138 / 0.5)}.dark\:border-red-900\/60:is(.dark *){border-color:rgb(127 29 29 / 0.6)}.dark\:border-slate-700:is(.dark *){--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.dark\:border-slate-800:is(.dark *){--tw-border-opacity:1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.dark\:bg-blue-500:is(.dark *){--tw-bg-opacity:1;background-color:rgb(59 130 246 / var(--tw-bg-opacity, 1))}.dark\:bg-blue-500\/20:is(.dark *){background-color:rgb(59 130 246 / 0.2)}.dark\:bg-blue-950\/30:is(.dark *){background-color:rgb(23 37 84 / 0.3)}.dark\:bg-red-950\/40:is(.dark *){background-color:rgb(69 10 10 / 0.4)}.dark\:bg-slate-800:is(.dark *){--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.dark\:bg-slate-800\/60:is(.dark *){background-color:rgb(30 41 59 / 0.6)}.dark\:bg-slate-900:is(.dark *){--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.dark\:bg-slate-900\/95:is(.dark *){background-color:rgb(15 23 42 / 0.95)}.dark\:bg-slate-950:is(.dark *){--tw-bg-opacity:1;background-color:rgb(2 6 23 / var(--tw-bg-opacity, 1))}.dark\:bg-blue-600:is(.dark *){--tw-bg-opacity:1;background-color:rgb(37 99 235 / var(--tw-bg-opacity, 1))}.dark\:bg-blue-950\/40:is(.dark *){background-color:rgb(23 37 84 / 0.4)}.dark\:bg-emerald-950\/60:is(.dark *){background-color:rgb(2 44 34 / 0.6)}.dark\:bg-red-950\/60:is(.dark *){background-color:rgb(69 10 10 / 0.6)}.dark\:bg-slate-900\/50:is(.dark *){background-color:rgb(15 23 42 / 0.5)}.dark\:text-blue-200:is(.dark *){--tw-text-opacity:1;color:rgb(191 219 254 / var(--tw-text-opacity, 1))}.dark\:text-blue-300:is(.dark *){--tw-text-opacity:1;color:rgb(147 197 253 / var(--tw-text-opacity, 1))}.dark\:text-blue-400:is(.dark *){--tw-text-opacity:1;color:rgb(96 165 250 / var(--tw-text-opacity, 1))}.dark\:text-red-300\/80:is(.dark *){color:rgb(252 165 165 / 0.8)}.dark\:text-red-400:is(.dark *){--tw-text-opacity:1;color:rgb(248 113 113 / var(--tw-text-opacity, 1))}.dark\:text-slate-100:is(.dark *){--tw-text-opacity:1;color:rgb(241 245 249 / var(--tw-text-opacity, 1))}.dark\:text-slate-200:is(.dark *){--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.dark\:text-slate-300:is(.dark *){--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.dark\:text-slate-400:is(.dark *){--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.dark\:text-slate-500:is(.dark *){--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.dark\:text-white:is(.dark *){--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.dark\:text-blue-100:is(.dark *){--tw-text-opacity:1;color:rgb(219 234 254 / var(--tw-text-opacity, 1))}.dark\:text-emerald-300:is(.dark *){--tw-text-opacity:1;color:rgb(110 231 183 / var(--tw-text-opacity, 1))}.dark\:text-red-300:is(.dark *){--tw-text-opacity:1;color:rgb(252 165 165 / var(--tw-text-opacity, 1))}.dark\:hover\:border-blue-500:hover:is(.dark *){--tw-border-opacity:1;border-color:rgb(59 130 246 / var(--tw-border-opacity, 1))}.dark\:hover\:bg-slate-700:hover:is(.dark *){--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.dark\:hover\:bg-slate-800\/40:hover:is(.dark *){background-color:rgb(30 41 59 / 0.4)}.dark\:hover\:bg-slate-800\/50:hover:is(.dark *){background-color:rgb(30 41 59 / 0.5)}.dark\:hover\:bg-slate-800\/70:hover:is(.dark *){background-color:rgb(30 41 59 / 0.7)}@media (min-width: 640px){.sm\:inline-block{display:inline-block}.sm\:inline{display:inline}.sm\:flex-none{flex:none}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:gap-2{gap:0.5rem}.sm\:gap-4{gap:1rem}.sm\:px-3{padding-left:0.75rem;padding-right:0.75rem}.sm\:px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-\[11px\]{font-size:11px}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}}@media (min-width: 768px){.md\:inline{display:inline}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}.md\:text-base{font-size:1rem;line-height:1.5rem}}@media (min-width: 1024px){.lg\:inline{display:inline}.lg\:flex{display:flex}.lg\:hidden{display:none}.lg\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}}@media (min-width: 1280px){.xl\:grid-cols-6{grid-template-columns:repeat(6, minmax(0, 1fr))}}</style></head>
+<body class="bg-slate-100 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 antialiased">
+
+    <!-- Toast Container (No alert()) -->
+    <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-[calc(100%-2rem)] pointer-events-none"></div>
+
+    <!-- Hidden File Input -->
+    <input type="file" id="excel-file-input" accept=".xlsx,.xls,.csv" class="hidden">
+
+    <!-- ==================== TOP HEADER BAR ==================== -->
+    <header class="sticky top-0 z-30 bg-navy-900 text-white shadow-lg border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <!-- Top Row: Title + Actions -->
+            <div class="h-16 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-9 h-9 rounded-xl bg-navy-800 border border-white/15 flex items-center justify-center flex-shrink-0 shadow-inner">
+                        <i class="fa-solid fa-industry text-blue-300 text-sm"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <h1 class="font-extrabold text-xs sm:text-sm md:text-base tracking-wide uppercase truncate">
+                            SUIVI JOURNALIER DE PRODUCTION — COUPE VS MO5
+                        </h1>
+                        <div class="flex items-center gap-2 mt-0.5">
+                            <span id="header-date-badge" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-white/15 text-[11px] font-semibold text-blue-100">
+                                <i class="fa-regular fa-calendar text-[10px]"></i>
+                                <span>10/12/2026</span>
+                            </span>
+                            <span id="header-source-badge" class="hidden sm:inline-block text-[11px] text-blue-200/80 truncate">Données Exemple</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="no-print flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
+                    <button onclick="triggerImport()" title="Importer Excel" class="flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl bg-navy-800 hover:bg-blue-700 border border-white/15 text-white text-xs font-semibold transition-all active:scale-95">
+                        <i class="fa-solid fa-file-arrow-up"></i>
+                        <span class="hidden md:inline">Importer Excel</span>
+                    </button>
+                    <button onclick="exportCurrentExcel()" title="Exporter Excel" class="flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-all active:scale-95">
+                        <i class="fa-solid fa-file-excel"></i>
+                        <span class="hidden md:inline">Exporter Excel</span>
+                    </button>
+                    <button onclick="window.print()" title="Imprimer / PDF" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-all active:scale-95">
+                        <i class="fa-solid fa-print"></i>
+                        <span class="hidden lg:inline">Imprimer / PDF</span>
+                    </button>
+                    <button onclick="toggleDarkMode()" title="Mode Sombre / Clair" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-all active:scale-95">
+                        <i id="theme-icon" class="fa-solid fa-moon text-xs"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Desktop Navigation Tabs -->
+            <div class="no-print hidden lg:flex items-center gap-1 border-t border-white/10 pt-2">
+                <button onclick="switchTab(&#39;synthese&#39;)" data-desktop-tab="synthese" class="desktop-tab px-4 py-2.5 text-xs font-bold uppercase tracking-wider rounded-t-xl border-b-2 border-transparent text-blue-200/75 hover:text-white hover:bg-white/5 transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-chart-pie"></i> Dashboard Synthèse
+                </button>
+                <button onclick="switchTab(&#39;detail&#39;)" data-desktop-tab="detail" class="desktop-tab px-4 py-2.5 text-xs font-bold uppercase tracking-wider rounded-t-xl border-b-2 border-blue-400 bg-white/10 text-white transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-table-list"></i> Suivi Journalier (Détail)
+                </button>
+                <button onclick="switchTab(&#39;import&#39;)" data-desktop-tab="import" class="desktop-tab px-4 py-2.5 text-xs font-bold uppercase tracking-wider rounded-t-xl border-b-2 border-transparent text-blue-200/75 hover:text-white hover:bg-white/5 transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-file-excel"></i> Import &amp; iOS
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="max-w-7xl mx-auto px-3 sm:px-6 pt-5 space-y-6 main-bottom-pad">
+
+        <!-- ==================== TOP 6 KPI SUMMARY CARDS ==================== -->
+        <section id="kpi-section" class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3 sm:gap-4">
+            <!-- KPI 1: Total Repères Coupés -->
+            <div class="print-avoid-break bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/90 dark:border-slate-800 shadow-sm">
+                <p class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Total Repères Coupés</p>
+                <p id="kpi-reperes" class="text-xl sm:text-2xl font-extrabold text-navy-900 dark:text-white mt-1.5 tabular-nums">1 055</p>
+            </div>
+
+            <!-- KPI 2: Quantité Coupée -->
+            <div class="print-avoid-break bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/90 dark:border-slate-800 shadow-sm">
+                <p class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Quantité Coupée</p>
+                <p id="kpi-qte" class="text-xl sm:text-2xl font-extrabold text-navy-800 dark:text-blue-400 mt-1.5 tabular-nums">721 390</p>
+            </div>
+
+            <!-- KPI 3: MO5 -->
+            <div class="print-avoid-break bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/90 dark:border-slate-800 shadow-sm">
+                <p class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">MO5</p>
+                <p id="kpi-mo5" class="text-xl sm:text-2xl font-extrabold text-slate-800 dark:text-slate-100 mt-1.5 tabular-nums">781 411</p>
+            </div>
+
+            <!-- KPI 4: Stock Total -->
+            <div class="print-avoid-break bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/90 dark:border-slate-800 shadow-sm">
+                <p class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Stock Total</p>
+                <p id="kpi-stock" class="text-xl sm:text-2xl font-extrabold text-slate-800 dark:text-slate-100 mt-1.5 tabular-nums">3 892 135</p>
+            </div>
+
+            <!-- KPI 5: Écart Cp Vs MO5 -->
+            <div id="kpi-ecart-card" class="print-avoid-break bg-red-50 dark:bg-red-950/40 rounded-2xl p-4 border border-red-200 dark:border-red-900/60 shadow-sm transition-colors">
+                <p class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-red-700/80 dark:text-red-300/80">Écart Cp Vs MO5</p>
+                <p id="kpi-ecart" class="text-xl sm:text-2xl font-extrabold text-red-700 dark:text-red-400 mt-1.5 tabular-nums">-60 021</p>
+            </div>
+
+            <!-- KPI 6: Taux Réalisation -->
+            <div class="print-avoid-break bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/90 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+                <div>
+                    <p class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Taux Réalisation</p>
+                    <p id="kpi-taux" class="text-xl sm:text-2xl font-extrabold text-navy-900 dark:text-white mt-1 tabular-nums">92,3%</p>
+                </div>
+                <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden mt-2">
+                    <div id="kpi-taux-bar" class="progress-fill h-full bg-navy-800 dark:bg-blue-500 rounded-full" style="width: 92.3189%;"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 1: DASHBOARD SYNTHÈSE PAR PROJET ==================== -->
+        <section id="view-synthese" class="space-y-6 hidden">
+            <!-- Summary Table Card -->
+            <div class="print-avoid-break bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-sm overflow-hidden">
+                <div class="bg-navy-900 text-white px-5 py-3.5 flex items-center justify-between">
+                    <h2 class="font-bold text-sm sm:text-base tracking-wide uppercase">DASHBOARD SYNTHÈSE PAR PROJET</h2>
+                    <span class="no-print text-[11px] text-blue-200 hidden sm:inline">Cliquez sur un projet pour voir le détail</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm border-collapse">
+                        <thead>
+                            <tr class="bg-navy-800 text-white text-xs uppercase tracking-wider">
+                                <th class="px-4 py-3 text-left font-bold">Projet</th>
+                                <th class="px-4 py-3 text-right font-bold">Nbr Repère coupé</th>
+                                <th class="px-4 py-3 text-right font-bold">Quantité coupée</th>
+                                <th class="px-4 py-3 text-right font-bold">MO5</th>
+                                <th class="px-4 py-3 text-right font-bold">Stock</th>
+                                <th class="px-4 py-3 text-right font-bold">Ecart Cp Vs Mo5</th>
+                                <th class="px-4 py-3 text-right font-bold">Taux Réal. (%)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="synthese-tbody" class="divide-y divide-slate-200 dark:divide-slate-800 tabular-nums">
+                <tr onclick="openProjectDetail(&#39;K1320&#39;)" class="cursor-pointer hover:bg-blue-50/70 dark:hover:bg-slate-800/70 transition-colors">
+                    <td class="px-4 py-3 font-extrabold text-navy-900 dark:text-blue-300 whitespace-nowrap">K1320</td>
+                    <td class="px-4 py-3 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">627</td>
+                    <td class="px-4 py-3 text-right font-semibold text-slate-900 dark:text-white whitespace-nowrap">388 372</td>
+                    <td class="px-4 py-3 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">413 203</td>
+                    <td class="px-4 py-3 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">1 898 228</td>
+                    <td class="px-4 py-3 text-right whitespace-nowrap bg-red-100/90 dark:bg-red-950/60 text-red-800 dark:text-red-300 font-bold">-24 831</td>
+                    <td class="px-4 py-3 text-right font-bold text-slate-900 dark:text-white whitespace-nowrap">94,0%</td>
+                </tr>
+            
+                <tr onclick="openProjectDetail(&#39;R1312&#39;)" class="cursor-pointer hover:bg-blue-50/70 dark:hover:bg-slate-800/70 transition-colors">
+                    <td class="px-4 py-3 font-extrabold text-navy-900 dark:text-blue-300 whitespace-nowrap">R1312</td>
+                    <td class="px-4 py-3 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">267</td>
+                    <td class="px-4 py-3 text-right font-semibold text-slate-900 dark:text-white whitespace-nowrap">163 929</td>
+                    <td class="px-4 py-3 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">174 186</td>
+                    <td class="px-4 py-3 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">1 205 445</td>
+                    <td class="px-4 py-3 text-right whitespace-nowrap bg-red-100/90 dark:bg-red-950/60 text-red-800 dark:text-red-300 font-bold">-10 257</td>
+                    <td class="px-4 py-3 text-right font-bold text-slate-900 dark:text-white whitespace-nowrap">94,1%</td>
+                </tr>
+            
+                <tr onclick="openProjectDetail(&#39;P1310&#39;)" class="cursor-pointer hover:bg-blue-50/70 dark:hover:bg-slate-800/70 transition-colors">
+                    <td class="px-4 py-3 font-extrabold text-navy-900 dark:text-blue-300 whitespace-nowrap">P1310</td>
+                    <td class="px-4 py-3 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">161</td>
+                    <td class="px-4 py-3 text-right font-semibold text-slate-900 dark:text-white whitespace-nowrap">169 089</td>
+                    <td class="px-4 py-3 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">193 122</td>
+                    <td class="px-4 py-3 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">786 291</td>
+                    <td class="px-4 py-3 text-right whitespace-nowrap bg-red-100/90 dark:bg-red-950/60 text-red-800 dark:text-red-300 font-bold">-24 033</td>
+                    <td class="px-4 py-3 text-right font-bold text-slate-900 dark:text-white whitespace-nowrap">87,6%</td>
+                </tr>
+            
+                <tr onclick="openProjectDetail(&#39;X1310&#39;)" class="cursor-pointer hover:bg-blue-50/70 dark:hover:bg-slate-800/70 transition-colors">
+                    <td class="px-4 py-3 font-extrabold text-navy-900 dark:text-blue-300 whitespace-nowrap">X1310</td>
+                    <td class="px-4 py-3 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">-</td>
+                    <td class="px-4 py-3 text-right font-semibold text-slate-900 dark:text-white whitespace-nowrap">-</td>
+                    <td class="px-4 py-3 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">900</td>
+                    <td class="px-4 py-3 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">2 171</td>
+                    <td class="px-4 py-3 text-right whitespace-nowrap bg-red-100/90 dark:bg-red-950/60 text-red-800 dark:text-red-300 font-bold">-900</td>
+                    <td class="px-4 py-3 text-right font-bold text-slate-900 dark:text-white whitespace-nowrap">0,0%</td>
+                </tr>
+            </tbody>
+                        <tfoot id="synthese-tfoot" class="tabular-nums">
+                <tr class="bg-navy-900 text-white font-extrabold">
+                    <td class="px-4 py-3.5 uppercase tracking-wide">TOTAL</td>
+                    <td class="px-4 py-3.5 text-right whitespace-nowrap">1 055</td>
+                    <td class="px-4 py-3.5 text-right whitespace-nowrap">721 390</td>
+                    <td class="px-4 py-3.5 text-right whitespace-nowrap">781 411</td>
+                    <td class="px-4 py-3.5 text-right whitespace-nowrap">3 892 135</td>
+                    <td class="px-4 py-3.5 text-right whitespace-nowrap bg-red-100 text-red-800">-60 021</td>
+                    <td class="px-4 py-3.5 text-right whitespace-nowrap">92,3%</td>
+                </tr>
+            </tfoot>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 2-Column Chart Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Chart 1: Quantité Coupée vs MO5 par Projet -->
+                <div class="print-avoid-break bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/90 dark:border-slate-800 shadow-sm">
+                    <h3 class="text-center font-bold text-slate-800 dark:text-white text-sm sm:text-base mb-4">Quantité Coupée vs MO5 par Projet</h3>
+                    <div class="relative h-72 w-full">
+                        <canvas id="chart-qte-mo5" style="box-sizing: border-box; display: block; height: 288px; width: 562px;" width="1124" height="576"></canvas>
+                    </div>
+                </div>
+
+                <!-- Chart 2: Répartition du Stock par Projet -->
+                <div class="print-avoid-break bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/90 dark:border-slate-800 shadow-sm">
+                    <h3 class="text-center font-bold text-slate-800 dark:text-white text-sm sm:text-base mb-4">Répartition du Stock par Projet</h3>
+                    <div class="relative h-72 w-full">
+                        <canvas id="chart-stock" style="box-sizing: border-box; display: block; height: 288px; width: 562px;" width="1124" height="576"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Full-Width Chart 3: Écart (Coupée vs MO5) par Projet -->
+            <div class="print-avoid-break bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/90 dark:border-slate-800 shadow-sm">
+                <h3 class="text-center font-bold text-slate-800 dark:text-white text-sm sm:text-base mb-4">Écart (Coupée vs MO5) par Projet</h3>
+                <div class="relative h-72 w-full">
+                    <canvas id="chart-ecart" style="box-sizing: border-box; display: block; height: 288px; width: 1190px;" width="2380" height="576"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 2: SUIVI JOURNALIER DE PRODUCTION (DÉTAIL) ==================== -->
+        <section id="view-detail" class="space-y-4">
+            <!-- Filter Bar -->
+            <div class="no-print bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/90 dark:border-slate-800 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3">
+                <!-- Project Pills -->
+                <div id="project-filter-pills" class="flex flex-wrap items-center gap-1.5"><button onclick="setProjectFilter(&#39;ALL&#39;)" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all bg-navy-900 dark:bg-blue-600 text-white shadow-sm">Tous</button><button onclick="setProjectFilter(&#39;K1320&#39;)" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">K1320</button><button onclick="setProjectFilter(&#39;R1312&#39;)" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">R1312</button><button onclick="setProjectFilter(&#39;P1310&#39;)" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">P1310</button><button onclick="setProjectFilter(&#39;X1310&#39;)" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">X1310</button></div>
+
+                <!-- Date & Search -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <select id="date-filter" onchange="handleDateFilter(this.value)" class="hidden rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 focus:ring-2 focus:ring-navy-800 focus:outline-none">
+                    </select>
+
+                    <div class="relative flex-1 sm:flex-none min-w-[200px]">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                        <input type="text" id="famille-search" oninput="renderDetailTable()" placeholder="Rechercher une famille..." class="w-full pl-8 pr-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-navy-800 focus:outline-none">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Production Table -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-sm overflow-hidden">
+                <div class="bg-navy-900 text-white px-5 py-3.5 flex items-center justify-between">
+                    <h2 class="font-bold text-sm sm:text-base tracking-wide uppercase">SUIVI JOURNALIER DE PRODUCTION — DÉTAIL</h2>
+                    <span id="detail-count-badge" class="text-xs text-blue-200 font-medium">14 lignes</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-xs sm:text-sm border-collapse">
+                        <thead>
+                            <tr class="bg-navy-800 text-white text-[11px] uppercase tracking-wider">
+                                <th class="px-3.5 py-3 text-center font-bold whitespace-nowrap">Date</th>
+                                <th class="px-3.5 py-3 text-center font-bold whitespace-nowrap">Projet</th>
+                                <th class="px-3.5 py-3 text-left font-bold whitespace-nowrap">Famille</th>
+                                <th class="px-3.5 py-3 text-right font-bold whitespace-nowrap">Nbr Repère coupé</th>
+                                <th class="px-3.5 py-3 text-right font-bold whitespace-nowrap">Quantité coupée</th>
+                                <th class="px-3.5 py-3 text-right font-bold whitespace-nowrap">MO5</th>
+                                <th class="px-3.5 py-3 text-right font-bold whitespace-nowrap">Stock</th>
+                                <th class="px-3.5 py-3 text-right font-bold whitespace-nowrap">Ecart Cp Vs Mo5</th>
+                                <th class="px-3.5 py-3 text-right font-bold whitespace-nowrap">Taux Réal. (%)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="detail-tbody" class="divide-y divide-slate-200 dark:divide-slate-800 tabular-nums">
+                        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                            <td class="px-3.5 py-2.5 text-center text-slate-600 dark:text-slate-300 whitespace-nowrap bg-slate-50/70 dark:bg-slate-900/50">10/12/2026</td>
+                            <td class="px-3.5 py-2.5 text-center font-bold text-navy-900 dark:text-blue-300 whitespace-nowrap">K1320</td>
+                            <td class="px-3.5 py-2.5 font-semibold text-slate-800 dark:text-slate-100 whitespace-nowrap">BODY</td>
+                            <td class="px-3.5 py-2.5 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">115</td>
+                            <td class="px-3.5 py-2.5 text-right font-semibold text-slate-900 dark:text-white whitespace-nowrap">100 369</td>
+                            <td class="px-3.5 py-2.5 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">109 788</td>
+                            <td class="px-3.5 py-2.5 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">325 120</td>
+                            <td class="px-3.5 py-2.5 text-right whitespace-nowrap bg-red-100/90 dark:bg-red-950/60 text-red-800 dark:text-red-300 font-bold">-9 419</td>
+                            <td class="px-3.5 py-2.5 text-right font-semibold text-slate-800 dark:text-slate-100 whitespace-nowrap">91,4%</td>
+                        </tr>
+                    
+                        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                            <td class="px-3.5 py-2.5 text-center text-slate-600 dark:text-slate-300 whitespace-nowrap bg-slate-50/70 dark:bg-slate-900/50">10/12/2026</td>
+                            <td class="px-3.5 py-2.5 text-center font-bold text-navy-900 dark:text-blue-300 whitespace-nowrap"></td>
+                            <td class="px-3.5 py-2.5 font-semibold text-slate-800 dark:text-slate-100 whitespace-nowrap">EGR</td>
+                            <td class="px-3.5 py-2.5 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">55</td>
+                            <td class="px-3.5 py-2.5 text-right font-semibold text-slate-900 dark:text-white whitespace-nowrap">34 361</td>
+                            <td class="px-3.5 py-2.5 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">35 060</td>
+                            <td class="px-3.5 py-2.5 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">99 143</td>
+                            <td class="px-3.5 py-2.5 text-right whitespace-nowrap bg-red-100/90 dark:bg-red-950/60 text-red-800 dark:text-red-300 font-bold">-699</td>
+                            <td class="px-3.5 py-2.5 text-right font-semibold text-slate-800 dark:text-slate-100 whitespace-nowrap">98,0%</td>
+                        </tr>
+                    
+                        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                            <td class="px-3.5 py-2.5 text-center text-slate-600 dark:text-slate-300 whitespace-nowrap bg-slate-50/70 dark:bg-slate-900/50">10/12/2026</td>
+                            <td class="px-3.5 py-2.5 text-center font-bold text-navy-900 dark:text-blue-300 whitespace-nowrap"></td>
+                            <td class="px-3.5 py-2.5 font-semibold text-slate-800 dark:text-slate-100 whitespace-nowrap">EGRH</td>
+                            <td class="px-3.5 py-2.5 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">107</td>
+                            <td class="px-3.5 py-2.5 text-right font-semibold text-slate-900 dark:text-white whitespace-nowrap">72 788</td>
+                            <td class="px-3.5 py-2.5 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">50 641</td>
+                            <td class="px-3.5 py-2.5 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">191 877</td>
+                            <td class="px-3.5 py-2.5 text-right whitespace-nowrap bg-emerald-100/90 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-bold">22 147</td>
+                            <td class="px-3.5 py-2.5 text-right font-semibold text-slate-800 dark:text-slate-100 whitespace-nowrap">143,7%</td>
+                        </tr>
+                    
+                        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                            <td class="px-3.5 py-2.5 text-center text-slate-600 dark:text-slate-300 whitespace-nowrap bg-slate-50/70 dark:bg-slate-900/50">10/12/2026</td>
+                            <td class="px-3.5 py-2.5 text-center font-bold text-navy-900 dark:text-blue-300 whitespace-nowrap"></td>
+                            <td class="px-3.5 py-2.5 font-semibold text-slate-800 dark:text-slate-100 whitespace-nowrap">PBDBG</td>
+                            <td class="px-3.5 py-2.5 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">122</td>
+                            <td class="px-3.5 py-2.5 text-right font-semibold text-slate-900 dark:text-white whitespace-nowrap">107 861</td>
+                            <td class="px-3.5 py-2.5 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">133 105</td>
+                            <td class="px-3.5 py-2.5 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">436 071</td>
+                            <td class="px-3.5 py-2.5 text-right whitespace-nowrap bg-red-100/90 dark:bg-red-950/60 text-red-800 dark:text-red-300 font-bold">-25 244</td>
+                            <td class="px-3.5 py-2.5 text-right font-semibold text-slate-800 dark:text-slate-100 whitespace-nowrap">81,0%</td>
+                        </tr>
+                    
+                        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                            <td class="px-3.5 py-2.5 text-center text-slate-600 dark:text-slate-300 whitespace-nowrap bg-slate-50/70 dark:bg-slate-900/50">10/12/2026</td>
+                            <td class="px-3.5 py-2.5 text-center font-bold text-navy-900 dark:text-blue-300 whitespace-nowrap"></td>
+                            <td class="px-3.5 py-2.5 font-semibold text-slate-800 dark:text-slate-100 whitespace-nowrap">Smalls</td>
+                            <td class="px-3.5 py-2.5 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">228</td>
+                            <td class="px-3.5 py-2.5 text-right font-semibold text-slate-900 dark:text-white whitespace-nowrap">72 993</td>
+                            <td class="px-3.5 py-2.5 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">84 609</td>
+                            <td class="px-3.5 py-2.5 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">846 017</td>
+                            <td class="px-3.5 py-2.5 text-right whitespace-nowrap bg-red-100/90 dark:bg-red-950/60 text-red-800 dark:text-red-300 font-bold">-11 616</td>
+                            <td class="px-3.5 py-2.5 text-right font-semibold text-slate-800 dark:text-slate-100 whitespace-nowrap">86,3%</td>
+                        </tr>
+                    
+                        <tr class="bg-blue-50/90 dark:bg-blue-950/40 border-t-2 border-navy-800/30 font-extrabold text-navy-950 dark:text-blue-100">
+                            <td class="px-3.5 py-2.5"></td>
+                            <td colspan="2" class="px-3.5 py-2.5 text-center whitespace-nowrap">Total K1320</td>
+                            <td class="px-3.5 py-2.5 text-right whitespace-nowrap">627</td>
+                            <td class="px-3.5 py-2.5 text-right whitespace-nowrap">388 372</td>
+                            <td class="px-3.5 py-2.5 text-right whitespace-nowrap">413 203</td>
+                            <td class="px-3.5 py-2.5 text-right whitespace-nowrap">1 898 228</td>
+                            <td class="px-3.5 py-2.5 text-right whitespace-nowrap bg-red-100/90 dark:bg-red-950/60 text-red-800 dark:text-red-300 font-bold">-24 831</td>
+                            <td class="px-3.5 py-2.5 text-right whitespace-nowrap">94,0%</td>
+                        </tr>
+                    
+                        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                            <td class="px-3.5 py-2.5 text-center text-slate-600 dark:text-slate-300 whitespace-nowrap bg-slate-50/70 dark:bg-slate-900/50">10/12/2026</td>
+                            <td class="px-3.5 py-2.5 text-center font-bold text-navy-900 dark:text-blue-300 whitespace-nowrap">R1312</td>
+                            <td class="px-3.5 py-2.5 font-semibold text-slate-800 dark:text-slate-100 whitespace-nowrap">BODY</td>
+                            <td class="px-3.5 py-2.5 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">53</td>
+                            <td class="px-3.5 py-2.5 text-right font-semibold text-slate-900 dark:text-white whitespace-nowrap">27 656</td>
+                            <td class="px-3.5 py-2.5 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">49 454</td>
+                            <td class="px-3.5 py-2.5 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">164 722</td>
+                            <td class="px-3.5 py-2.5 text-right whitespace-nowrap bg-red-100/90 dark:bg-red-950/60 text-red-800 dark:text-red-300 font-bold">-21 798</td>
+                            <td class="px-3.5 py-2.5 text-right font-semibold text-slate-800 dark:text-slate-100 whitespace-nowrap">55,9%</td>
+                        </tr>
+                    
+                        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                            <td class="px-3.5 py-2.5 text-center text-slate-600 dark:text-slate-300 whitespace-nowrap bg-slate-50/70 dark:bg-slate-900/50">10/12/2026</td>
+                            <td class="px-3.5 py-2.5 text-center font-bold text-navy-900 dark:text-blue-300 whitespace-nowrap"></td>
+                            <td class="px-3.5 py-2.5 font-semibold text-slate-800 dark:text-slate-100 whitespace-nowrap">EGR</td>
+                            <td class="px-3.5 py-2.5 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">39</td>
+                            <td class="px-3.5 py-2.5 text-right font-semibold text-slate-900 dark:text-white whitespace-nowrap">29 385</td>
+                            <td class="px-3.5 py-2.5 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">23 115</td>
+                            <td class="px-3.5 py-2.5 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">175 753</td>
+                            <td class="px-3.5 py-2.5 text-right whitespace-nowrap bg-emerald-100/90 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-bold">6 270</td>
+                            <td class="px-3.5 py-2.5 text-right font-semibold text-slate-800 dark:text-slate-100 whitespace-nowrap">127,1%</td>
+                        </tr>
+                    
+                        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                            <td class="px-3.5 py-2.5 text-center text-slate-600 dark:text-slate-300 whitespace-nowrap bg-slate-50/70 dark:bg-slate-900/50">10/12/2026</td>
+                            <td class="px-3.5 py-2.5 text-center font-bold text-navy-900 dark:text-blue-300 whitespace-nowrap"></td>
+                            <td class="px-3.5 py-2.5 font-semibold text-slate-800 dark:text-slate-100 whitespace-nowrap">EGRH</td>
+                            <td class="px-3.5 py-2.5 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">10</td>
+                            <td class="px-3.5 py-2.5 text-right font-semibold text-slate-900 dark:text-white whitespace-nowrap">3 070</td>
+                            <td class="px-3.5 py-2.5 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">-</td>
+                            <td class="px-3.5 py-2.5 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">190 960</td>
+                            <td class="px-3.5 py-2.5 text-right whitespace-nowrap bg-emerald-100/90 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-bold">3 070</td>
+                            <td class="px-3.5 py-2.5 text-right font-semibold text-slate-800 dark:text-slate-100 whitespace-nowrap">-</td>
+                        </tr>
+                    
+                        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                            <td class="px-3.5 py-2.5 text-center text-slate-600 dark:text-slate-300 whitespace-nowrap bg-slate-50/70 dark:bg-slate-900/50">10/12/2026</td>
+                            <td class="px-3.5 py-2.5 text-center font-bold text-navy-900 dark:text-blue-300 whitespace-nowrap"></td>
+                            <td class="px-3.5 py-2.5 font-semibold text-slate-800 dark:text-slate-100 whitespace-nowrap">PBDBG</td>
+                            <td class="px-3.5 py-2.5 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">92</td>
+                            <td class="px-3.5 py-2.5 text-right font-semibold text-slate-900 dark:text-white whitespace-nowrap">51 855</td>
+                            <td class="px-3.5 py-2.5 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">61 467</td>
+                            <td class="px-3.5 py-2.5 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">363 296</td>
+                            <td class="px-3.5 py-2.5 text-right whitespace-nowrap bg-red-100/90 dark:bg-red-950/60 text-red-800 dark:text-red-300 font-bold">-9 612</td>
+                            <td class="px-3.5 py-2.5 text-right font-semibold text-slate-800 dark:text-slate-100 whitespace-nowrap">84,4%</td>
+                        </tr>
+                    
+                        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                            <td class="px-3.5 py-2.5 text-center text-slate-600 dark:text-slate-300 whitespace-nowrap bg-slate-50/70 dark:bg-slate-900/50">10/12/2026</td>
+                            <td class="px-3.5 py-2.5 text-center font-bold text-navy-900 dark:text-blue-300 whitespace-nowrap"></td>
+                            <td class="px-3.5 py-2.5 font-semibold text-slate-800 dark:text-slate-100 whitespace-nowrap">Smalls</td>
+                            <td class="px-3.5 py-2.5 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">73</td>
+                            <td class="px-3.5 py-2.5 text-right font-semibold text-slate-900 dark:text-white whitespace-nowrap">51 963</td>
+                            <td class="px-3.5 py-2.5 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">40 150</td>
+                            <td class="px-3.5 py-2.5 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">310 714</td>
+                            <td class="px-3.5 py-2.5 text-right whitespace-nowrap bg-emerald-100/90 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-bold">11 813</td>
+                            <td class="px-3.5 py-2.5 text-right font-semibold text-slate-800 dark:text-slate-100 whitespace-nowrap">129,4%</td>
+                        </tr>
+                    
+                        <tr class="bg-blue-50/90 dark:bg-blue-950/40 border-t-2 border-navy-800/30 font-extrabold text-navy-950 dark:text-blue-100">
+                            <td class="px-3.5 py-2.5"></td>
+                            <td colspan="2" class="px-3.5 py-2.5 text-center whitespace-nowrap">Total R1312</td>
+                            <td class="px-3.5 py-2.5 text-right whitespace-nowrap">267</td>
+                            <td class="px-3.5 py-2.5 text-right whitespace-nowrap">163 929</td>
+                            <td class="px-3.5 py-2.5 text-right whitespace-nowrap">174 186</td>
+                            <td class="px-3.5 py-2.5 text-right whitespace-nowrap">1 205 445</td>
+                            <td class="px-3.5 py-2.5 text-right whitespace-nowrap bg-red-100/90 dark:bg-red-950/60 text-red-800 dark:text-red-300 font-bold">-10 257</td>
+                            <td class="px-3.5 py-2.5 text-right whitespace-nowrap">94,1%</td>
+                        </tr>
+                    
+                        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                            <td class="px-3.5 py-2.5 text-center text-slate-600 dark:text-slate-300 whitespace-nowrap bg-slate-50/70 dark:bg-slate-900/50">10/12/2026</td>
+                            <td class="px-3.5 py-2.5 text-center font-bold text-navy-900 dark:text-blue-300 whitespace-nowrap">P1310</td>
+                            <td class="px-3.5 py-2.5 font-semibold text-slate-800 dark:text-slate-100 whitespace-nowrap">HR12R CNEO</td>
+                            <td class="px-3.5 py-2.5 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">15</td>
+                            <td class="px-3.5 py-2.5 text-right font-semibold text-slate-900 dark:text-white whitespace-nowrap">10 053</td>
+                            <td class="px-3.5 py-2.5 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">16 866</td>
+                            <td class="px-3.5 py-2.5 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">254 179</td>
+                            <td class="px-3.5 py-2.5 text-right whitespace-nowrap bg-red-100/90 dark:bg-red-950/60 text-red-800 dark:text-red-300 font-bold">-6 813</td>
+                            <td class="px-3.5 py-2.5 text-right font-semibold text-slate-800 dark:text-slate-100 whitespace-nowrap">59,6%</td>
+                        </tr>
+                    
+                        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                            <td class="px-3.5 py-2.5 text-center text-slate-600 dark:text-slate-300 whitespace-nowrap bg-slate-50/70 dark:bg-slate-900/50">10/12/2026</td>
+                            <td class="px-3.5 py-2.5 text-center font-bold text-navy-900 dark:text-blue-300 whitespace-nowrap"></td>
+                            <td class="px-3.5 py-2.5 font-semibold text-slate-800 dark:text-slate-100 whitespace-nowrap">HR12R XJI</td>
+                            <td class="px-3.5 py-2.5 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">88</td>
+                            <td class="px-3.5 py-2.5 text-right font-semibold text-slate-900 dark:text-white whitespace-nowrap">127 278</td>
+                            <td class="px-3.5 py-2.5 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">140 688</td>
+                            <td class="px-3.5 py-2.5 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">307 832</td>
+                            <td class="px-3.5 py-2.5 text-right whitespace-nowrap bg-red-100/90 dark:bg-red-950/60 text-red-800 dark:text-red-300 font-bold">-13 410</td>
+                            <td class="px-3.5 py-2.5 text-right font-semibold text-slate-800 dark:text-slate-100 whitespace-nowrap">90,5%</td>
+                        </tr>
+                    
+                        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                            <td class="px-3.5 py-2.5 text-center text-slate-600 dark:text-slate-300 whitespace-nowrap bg-slate-50/70 dark:bg-slate-900/50">10/12/2026</td>
+                            <td class="px-3.5 py-2.5 text-center font-bold text-navy-900 dark:text-blue-300 whitespace-nowrap"></td>
+                            <td class="px-3.5 py-2.5 font-semibold text-slate-800 dark:text-slate-100 whitespace-nowrap">HR13</td>
+                            <td class="px-3.5 py-2.5 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">58</td>
+                            <td class="px-3.5 py-2.5 text-right font-semibold text-slate-900 dark:text-white whitespace-nowrap">31 758</td>
+                            <td class="px-3.5 py-2.5 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">35 568</td>
+                            <td class="px-3.5 py-2.5 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">224 280</td>
+                            <td class="px-3.5 py-2.5 text-right whitespace-nowrap bg-red-100/90 dark:bg-red-950/60 text-red-800 dark:text-red-300 font-bold">-3 810</td>
+                            <td class="px-3.5 py-2.5 text-right font-semibold text-slate-800 dark:text-slate-100 whitespace-nowrap">89,3%</td>
+                        </tr>
+                    
+                        <tr class="bg-blue-50/90 dark:bg-blue-950/40 border-t-2 border-navy-800/30 font-extrabold text-navy-950 dark:text-blue-100">
+                            <td class="px-3.5 py-2.5"></td>
+                            <td colspan="2" class="px-3.5 py-2.5 text-center whitespace-nowrap">Total P1310</td>
+                            <td class="px-3.5 py-2.5 text-right whitespace-nowrap">161</td>
+                            <td class="px-3.5 py-2.5 text-right whitespace-nowrap">169 089</td>
+                            <td class="px-3.5 py-2.5 text-right whitespace-nowrap">193 122</td>
+                            <td class="px-3.5 py-2.5 text-right whitespace-nowrap">786 291</td>
+                            <td class="px-3.5 py-2.5 text-right whitespace-nowrap bg-red-100/90 dark:bg-red-950/60 text-red-800 dark:text-red-300 font-bold">-24 033</td>
+                            <td class="px-3.5 py-2.5 text-right whitespace-nowrap">87,6%</td>
+                        </tr>
+                    
+                        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                            <td class="px-3.5 py-2.5 text-center text-slate-600 dark:text-slate-300 whitespace-nowrap bg-slate-50/70 dark:bg-slate-900/50">10/12/2026</td>
+                            <td class="px-3.5 py-2.5 text-center font-bold text-navy-900 dark:text-blue-300 whitespace-nowrap">X1310</td>
+                            <td class="px-3.5 py-2.5 font-semibold text-slate-800 dark:text-slate-100 whitespace-nowrap">X1310</td>
+                            <td class="px-3.5 py-2.5 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">-</td>
+                            <td class="px-3.5 py-2.5 text-right font-semibold text-slate-900 dark:text-white whitespace-nowrap">-</td>
+                            <td class="px-3.5 py-2.5 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">900</td>
+                            <td class="px-3.5 py-2.5 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">2 171</td>
+                            <td class="px-3.5 py-2.5 text-right whitespace-nowrap bg-red-100/90 dark:bg-red-950/60 text-red-800 dark:text-red-300 font-bold">-900</td>
+                            <td class="px-3.5 py-2.5 text-right font-semibold text-slate-800 dark:text-slate-100 whitespace-nowrap">0,0%</td>
+                        </tr>
+                    </tbody>
+                        <tfoot id="detail-tfoot" class="tabular-nums">
+                <tr class="bg-navy-900 text-white font-extrabold">
+                    <td colspan="3" class="px-4 py-3.5 text-center uppercase tracking-wider">TOTAL GÉNÉRAL</td>
+                    <td class="px-3.5 py-3.5 text-right whitespace-nowrap">1 055</td>
+                    <td class="px-3.5 py-3.5 text-right whitespace-nowrap">721 390</td>
+                    <td class="px-3.5 py-3.5 text-right whitespace-nowrap">781 411</td>
+                    <td class="px-3.5 py-3.5 text-right whitespace-nowrap">3 892 135</td>
+                    <td class="px-3.5 py-3.5 text-right whitespace-nowrap bg-red-100 text-red-800">-60 021</td>
+                    <td class="px-3.5 py-3.5 text-right whitespace-nowrap">92,3%</td>
+                </tr>
+            </tfoot>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 3: IMPORT EXCEL & INSTALLATION iOS ==================== -->
+        <section id="view-import" class="space-y-6 hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Excel Import Card -->
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200/90 dark:border-slate-800 shadow-sm space-y-5">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-xl bg-navy-800/10 dark:bg-blue-500/20 text-navy-800 dark:text-blue-400 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-file-excel"></i>
+                        </div>
+                        <div>
+                            <h2 class="font-bold text-slate-900 dark:text-white text-base">Importer votre fichier Excel</h2>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Supporte .xlsx, .xls et .csv — détection intelligente des en-têtes</p>
+                        </div>
+                    </div>
+
+                    <!-- Drop Zone -->
+                    <div id="drop-zone" onclick="triggerImport()" class="cursor-pointer border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-2xl p-8 text-center transition-all hover:border-navy-800 dark:hover:border-blue-500 hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                        <i class="fa-solid fa-cloud-arrow-up text-3xl text-navy-800 dark:text-blue-400 mb-3"></i>
+                        <p class="text-sm font-bold text-slate-800 dark:text-slate-100">Cliquez ou glissez votre fichier Excel ici</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Gère automatiquement les cellules fusionnées (Date, Projet) et ignore les lignes Total</p>
+                    </div>
+
+                    <!-- Multi-sheet Selector (Shown if workbook has > 1 sheet) -->
+                    <div id="sheet-picker-box" class="hidden p-4 rounded-xl bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900/50 space-y-2">
+                        <label for="sheet-picker" class="block text-xs font-bold text-navy-900 dark:text-blue-300">
+                            <i class="fa-solid fa-layer-group mr-1"></i> Sélectionner la feuille Excel à afficher :
+                        </label>
+                        <select id="sheet-picker" onchange="loadWorkbookSheet(this.value)" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm font-semibold text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-navy-800 focus:outline-none">
+                        </select>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <button onclick="downloadTemplateExcel()" class="px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all active:scale-95">
+                            <i class="fa-solid fa-download"></i>
+                            <span>Télécharger Modèle Excel (.xlsx)</span>
+                        </button>
+                        <button onclick="restoreDemoData()" class="px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all active:scale-95">
+                            <i class="fa-solid fa-rotate-left"></i>
+                            <span>Restaurer Données Exemple</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- iOS Installation Card -->
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200/90 dark:border-slate-800 shadow-sm space-y-5">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-xl bg-navy-900 text-white flex items-center justify-center text-xl">
+                            <i class="fa-brands fa-apple"></i>
+                        </div>
+                        <div>
+                            <h2 class="font-bold text-slate-900 dark:text-white text-base">Installer sur iPhone / iPad (iOS)</h2>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Ajoutez l'application sur votre écran d'accueil (Mode Plein Écran)</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 text-sm text-slate-600 dark:text-slate-300">
+                        <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+                            <span class="w-6 h-6 rounded-full bg-navy-900 text-white text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5">1</span>
+                            <p>Ouvrez cette application dans le navigateur <strong>Safari</strong> sur votre iPhone.</p>
+                        </div>
+                        <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+                            <span class="w-6 h-6 rounded-full bg-navy-900 text-white text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5">2</span>
+                            <p>Appuyez sur l'icône <strong>Partager</strong> <i class="fa-solid fa-arrow-up-from-bracket text-blue-600 dark:text-blue-400 mx-1"></i> dans la barre inférieure de Safari.</p>
+                        </div>
+                        <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+                            <span class="w-6 h-6 rounded-full bg-navy-900 text-white text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5">3</span>
+                            <p>Sélectionnez <strong>« Sur l'écran d'accueil »</strong> puis appuyez sur <strong>Ajouter</strong> en haut à droite.</p>
+                        </div>
+                    </div>
+
+                    <div class="p-3.5 rounded-xl bg-blue-50 dark:bg-blue-950/30 border border-blue-200/80 dark:border-blue-900/50 text-xs text-navy-900 dark:text-blue-200 flex items-center gap-2.5">
+                        <i class="fa-solid fa-shield-halved text-navy-800 dark:text-blue-400 text-base"></i>
+                        <span>Vos fichiers Excel sont traités localement sur votre appareil et ne sont jamais envoyés sur un serveur externe.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== MOBILE iOS BOTTOM NAVIGATION BAR ==================== -->
+    <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border-t border-slate-200 dark:border-slate-800 pb-safe pt-1.5 px-3 shadow-[0_-4px_20px_rgba(0,0,0,0.06)]">
+        <div class="grid grid-cols-3 gap-1 max-w-md mx-auto">
+            <button onclick="switchTab(&#39;synthese&#39;)" data-mobile-tab="synthese" class="mobile-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 dark:text-slate-500 font-medium transition-colors">
+                <i class="fa-solid fa-chart-pie text-lg mb-0.5"></i>
+                <span class="text-[11px]">Synthèse</span>
+            </button>
+            <button onclick="switchTab(&#39;detail&#39;)" data-mobile-tab="detail" class="mobile-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-navy-800 dark:text-blue-400 font-bold transition-colors">
+                <i class="fa-solid fa-table-list text-lg mb-0.5"></i>
+                <span class="text-[11px]">Suivi Détail</span>
+            </button>
+            <button onclick="switchTab(&#39;import&#39;)" data-mobile-tab="import" class="mobile-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 dark:text-slate-500 font-medium transition-colors">
+                <i class="fa-solid fa-file-excel text-lg mb-0.5"></i>
+                <span class="text-[11px]">Import Excel</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ==================== APPLICATION JAVASCRIPT ==================== -->
+    <script>
+        // Register ChartJS DataLabels globally, disabled by default (enabled specifically on Chart 3)
+        Chart.register(ChartDataLabels);
+        Chart.defaults.plugins.datalabels.display = false;
+
+        // --- Exact Preloaded Production Data (10/12/2026) ---
+        const DEFAULT_DATA = [
+            { date: "10/12/2026", projet: "K1320", famille: "BODY", repere: 115, qte: 100369, mo5: 109788, stock: 325120 },
+            { date: "10/12/2026", projet: "K1320", famille: "EGR", repere: 55, qte: 34361, mo5: 35060, stock: 99143 },
+            { date: "10/12/2026", projet: "K1320", famille: "EGRH", repere: 107, qte: 72788, mo5: 50641, stock: 191877 },
+            { date: "10/12/2026", projet: "K1320", famille: "PBDBG", repere: 122, qte: 107861, mo5: 133105, stock: 436071 },
+            { date: "10/12/2026", projet: "K1320", famille: "Smalls", repere: 228, qte: 72993, mo5: 84609, stock: 846017 },
+
+            { date: "10/12/2026", projet: "R1312", famille: "BODY", repere: 53, qte: 27656, mo5: 49454, stock: 164722 },
+            { date: "10/12/2026", projet: "R1312", famille: "EGR", repere: 39, qte: 29385, mo5: 23115, stock: 175753 },
+            { date: "10/12/2026", projet: "R1312", famille: "EGRH", repere: 10, qte: 3070, mo5: 0, stock: 190960 },
+            { date: "10/12/2026", projet: "R1312", famille: "PBDBG", repere: 92, qte: 51855, mo5: 61467, stock: 363296 },
+            { date: "10/12/2026", projet: "R1312", famille: "Smalls", repere: 73, qte: 51963, mo5: 40150, stock: 310714 },
+
+            { date: "10/12/2026", projet: "P1310", famille: "HR12R CNEO", repere: 15, qte: 10053, mo5: 16866, stock: 254179 },
+            { date: "10/12/2026", projet: "P1310", famille: "HR12R XJI", repere: 88, qte: 127278, mo5: 140688, stock: 307832 },
+            { date: "10/12/2026", projet: "P1310", famille: "HR13", repere: 58, qte: 31758, mo5: 35568, stock: 224280 },
+
+            { date: "10/12/2026", projet: "X1310", famille: "X1310", repere: 0, qte: 0, mo5: 900, stock: 2171 }
+        ];
+
+        // --- Global State ---
+        const state = {
+            rows: [],
+            activeTab: 'synthese',
+            selectedProject: 'ALL',
+            selectedDate: 'ALL',
+            sourceName: 'Données Exemple',
+            workbook: null,
+            charts: {
+                qteMo5: null,
+                stock: null,
+                ecart: null
+            }
+        };
+
+        // --- Initialization ---
+        document.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            setupUploadListeners();
+            loadRows(DEFAULT_DATA, 'Données Exemple');
+        });
+
+        // --- Formatting Helpers (French Industrial Standard) ---
+        function formatInt(val, dashIfZero = true) {
+            const num = Math.round(Number(val) || 0);
+            if (dashIfZero && num === 0) return '-';
+            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+        }
+
+        function formatPct(qte, mo5) {
+            if (!mo5 || mo5 <= 0) return '-';
+            const pct = (qte / mo5) * 100;
+            return pct.toFixed(1).replace('.', ',') + '%';
+        }
+
+        function ecartCellClasses(ecart) {
+            if (ecart < 0) return 'bg-red-100/90 dark:bg-red-950/60 text-red-800 dark:text-red-300 font-bold';
+            if (ecart > 0) return 'bg-emerald-100/90 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-bold';
+            return 'text-slate-500 dark:text-slate-400';
+        }
+
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        // --- Theme Toggle ---
+        function initTheme() {
+            const saved = localStorage.getItem('prod-theme');
+            if (saved === 'dark') {
+                document.documentElement.classList.add('dark');
+                document.getElementById('theme-icon').className = 'fa-solid fa-sun text-xs text-amber-300';
+            }
+        }
+
+        function toggleDarkMode() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('prod-theme', isDark ? 'dark' : 'light');
+            document.getElementById('theme-icon').className = isDark
+                ? 'fa-solid fa-sun text-xs text-amber-300'
+                : 'fa-solid fa-moon text-xs';
+            renderCharts();
+        }
+
+        // --- Toast Notifications ---
+        function showToast(msg, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const styles = {
+                success: 'bg-emerald-600 text-white',
+                error: 'bg-rose-600 text-white',
+                info: 'bg-navy-900 dark:bg-blue-600 text-white'
+            };
+            const icons = {
+                success: 'fa-circle-check',
+                error: 'fa-circle-exclamation',
+                info: 'fa-circle-info'
+            };
+            const el = document.createElement('div');
+            el.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-xl text-xs sm:text-sm font-medium transition-all duration-300 ${styles[type] || styles.info}`;
+            el.innerHTML = `<i class="fa-solid ${icons[type] || icons.info}"></i><span class="flex-1">${msg}</span>`;
+            container.appendChild(el);
+            setTimeout(() => {
+                el.classList.add('opacity-0', '-translate-y-2');
+                setTimeout(() => el.remove(), 300);
+            }, 3500);
+        }
+
+        // --- Tab Navigation ---
+        function switchTab(tab) {
+            state.activeTab = tab;
+
+            // Show/Hide Views
+            document.getElementById('view-synthese').classList.toggle('hidden', tab !== 'synthese');
+            document.getElementById('view-detail').classList.toggle('hidden', tab !== 'detail');
+            document.getElementById('view-import').classList.toggle('hidden', tab !== 'import');
+
+            // KPIs visible on Synthèse & Détail
+            document.getElementById('kpi-section').classList.toggle('hidden', tab === 'import');
+
+            // Desktop Tabs styling
+            document.querySelectorAll('.desktop-tab').forEach(btn => {
+                const active = btn.dataset.desktopTab === tab;
+                btn.className = active
+                    ? 'desktop-tab px-4 py-2.5 text-xs font-bold uppercase tracking-wider rounded-t-xl border-b-2 border-blue-400 bg-white/10 text-white transition-all flex items-center gap-2'
+                    : 'desktop-tab px-4 py-2.5 text-xs font-bold uppercase tracking-wider rounded-t-xl border-b-2 border-transparent text-blue-200/75 hover:text-white hover:bg-white/5 transition-all flex items-center gap-2';
+            });
+
+            // Mobile Bottom Tabs styling
+            document.querySelectorAll('.mobile-tab').forEach(btn => {
+                const active = btn.dataset.mobileTab === tab;
+                btn.className = active
+                    ? 'mobile-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-navy-800 dark:text-blue-400 font-bold transition-colors'
+                    : 'mobile-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 dark:text-slate-500 font-medium transition-colors';
+            });
+
+            if (tab === 'synthese') {
+                setTimeout(() => {
+                    Object.values(state.charts).forEach(c => c && c.resize());
+                }, 40);
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // --- Core Data Loading & Aggregation ---
+        function loadRows(rows, sourceName) {
+            state.rows = rows.map(r => ({
+                date: String(r.date || '10/12/2026').trim(),
+                projet: String(r.projet || 'Sans Projet').trim(),
+                famille: String(r.famille || '-').trim(),
+                repere: Number(r.repere) || 0,
+                qte: Number(r.qte) || 0,
+                mo5: Number(r.mo5) || 0,
+                stock: Number(r.stock) || 0
+            }));
+            state.sourceName = sourceName;
+            state.selectedProject = 'ALL';
+            state.selectedDate = 'ALL';
+
+            // Update Header Badges
+            const uniqueDates = [...new Set(state.rows.map(r => r.date).filter(Boolean))];
+            document.querySelector('#header-date-badge span').textContent =
+                uniqueDates.length === 1 ? uniqueDates[0] : `${uniqueDates.length} dates`;
+            document.getElementById('header-source-badge').textContent = sourceName;
+
+            populateFilters();
+            renderAll();
+        }
+
+        function getProjectSummaries(rows) {
+            const map = new Map();
+            rows.forEach(r => {
+                if (!map.has(r.projet)) {
+                    map.set(r.projet, { projet: r.projet, repere: 0, qte: 0, mo5: 0, stock: 0, items: [] });
+                }
+                const g = map.get(r.projet);
+                g.repere += r.repere;
+                g.qte += r.qte;
+                g.mo5 += r.mo5;
+                g.stock += r.stock;
+                g.items.push(r);
+            });
+            return Array.from(map.values()).map(g => ({
+                ...g,
+                ecart: g.qte - g.mo5
+            }));
+        }
+
+        function getGrandTotals(rows) {
+            const t = rows.reduce((acc, r) => {
+                acc.repere += r.repere;
+                acc.qte += r.qte;
+                acc.mo5 += r.mo5;
+                acc.stock += r.stock;
+                return acc;
+            }, { repere: 0, qte: 0, mo5: 0, stock: 0 });
+            t.ecart = t.qte - t.mo5;
+            return t;
+        }
+
+        function renderAll() {
+            renderKPIs();
+            renderSyntheseTable();
+            renderCharts();
+            renderDetailTable();
+        }
+
+        // --- 1. Render Top 6 KPIs ---
+        function renderKPIs() {
+            const t = getGrandTotals(state.rows);
+            document.getElementById('kpi-reperes').textContent = formatInt(t.repere, false);
+            document.getElementById('kpi-qte').textContent = formatInt(t.qte, false);
+            document.getElementById('kpi-mo5').textContent = formatInt(t.mo5, false);
+            document.getElementById('kpi-stock').textContent = formatInt(t.stock, false);
+
+            const ecartEl = document.getElementById('kpi-ecart');
+            const ecartCard = document.getElementById('kpi-ecart-card');
+            ecartEl.textContent = (t.ecart > 0 ? '+' : '') + formatInt(t.ecart, false);
+
+            if (t.ecart < 0) {
+                ecartCard.className = 'print-avoid-break bg-red-50 dark:bg-red-950/40 rounded-2xl p-4 border border-red-200 dark:border-red-900/60 shadow-sm transition-colors';
+                ecartEl.className = 'text-xl sm:text-2xl font-extrabold text-red-700 dark:text-red-400 mt-1.5 tabular-nums';
+            } else if (t.ecart > 0) {
+                ecartCard.className = 'print-avoid-break bg-emerald-50 dark:bg-emerald-950/40 rounded-2xl p-4 border border-emerald-200 dark:border-emerald-900/60 shadow-sm transition-colors';
+                ecartEl.className = 'text-xl sm:text-2xl font-extrabold text-emerald-700 dark:text-emerald-400 mt-1.5 tabular-nums';
+            } else {
+                ecartCard.className = 'print-avoid-break bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm transition-colors';
+                ecartEl.className = 'text-xl sm:text-2xl font-extrabold text-slate-700 dark:text-slate-200 mt-1.5 tabular-nums';
+            }
+
+            const tauxStr = formatPct(t.qte, t.mo5);
+            const pctNum = t.mo5 > 0 ? Math.min((t.qte / t.mo5) * 100, 100) : 0;
+            document.getElementById('kpi-taux').textContent = tauxStr;
+            document.getElementById('kpi-taux-bar').style.width = `${pctNum}%`;
+        }
+
+        // --- 2. Render Synthèse Table ---
+        function renderSyntheseTable() {
+            const summaries = getProjectSummaries(state.rows);
+            const grand = getGrandTotals(state.rows);
+
+            const tbody = document.getElementById('synthese-tbody');
+            tbody.innerHTML = summaries.map(p => `
+                <tr onclick="openProjectDetail('${escapeHtml(p.projet)}')" class="cursor-pointer hover:bg-blue-50/70 dark:hover:bg-slate-800/70 transition-colors">
+                    <td class="px-4 py-3 font-extrabold text-navy-900 dark:text-blue-300 whitespace-nowrap">${escapeHtml(p.projet)}</td>
+                    <td class="px-4 py-3 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">${formatInt(p.repere)}</td>
+                    <td class="px-4 py-3 text-right font-semibold text-slate-900 dark:text-white whitespace-nowrap">${formatInt(p.qte)}</td>
+                    <td class="px-4 py-3 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">${formatInt(p.mo5)}</td>
+                    <td class="px-4 py-3 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">${formatInt(p.stock)}</td>
+                    <td class="px-4 py-3 text-right whitespace-nowrap ${ecartCellClasses(p.ecart)}">${formatInt(p.ecart)}</td>
+                    <td class="px-4 py-3 text-right font-bold text-slate-900 dark:text-white whitespace-nowrap">${formatPct(p.qte, p.mo5)}</td>
+                </tr>
+            `).join('');
+
+            const tfoot = document.getElementById('synthese-tfoot');
+            tfoot.innerHTML = `
+                <tr class="bg-navy-900 text-white font-extrabold">
+                    <td class="px-4 py-3.5 uppercase tracking-wide">TOTAL</td>
+                    <td class="px-4 py-3.5 text-right whitespace-nowrap">${formatInt(grand.repere, false)}</td>
+                    <td class="px-4 py-3.5 text-right whitespace-nowrap">${formatInt(grand.qte, false)}</td>
+                    <td class="px-4 py-3.5 text-right whitespace-nowrap">${formatInt(grand.mo5, false)}</td>
+                    <td class="px-4 py-3.5 text-right whitespace-nowrap">${formatInt(grand.stock, false)}</td>
+                    <td class="px-4 py-3.5 text-right whitespace-nowrap ${grand.ecart < 0 ? 'bg-red-100 text-red-800' : (grand.ecart > 0 ? 'bg-emerald-100 text-emerald-800' : '')}">${formatInt(grand.ecart, false)}</td>
+                    <td class="px-4 py-3.5 text-right whitespace-nowrap">${formatPct(grand.qte, grand.mo5)}</td>
+                </tr>
+            `;
+        }
+
+        function openProjectDetail(projet) {
+            state.selectedProject = projet;
+            renderProjectPills();
+            renderDetailTable();
+            switchTab('detail');
+        }
+
+        // --- 3. Render 3 Interactive Charts ---
+        function renderCharts() {
+            const summaries = getProjectSummaries(state.rows);
+            const labels = summaries.map(s => s.projet);
+            const qteData = summaries.map(s => s.qte);
+            const mo5Data = summaries.map(s => s.mo5);
+            const stockData = summaries.map(s => s.stock);
+            const ecartData = summaries.map(s => s.ecart);
+
+            const isDark = document.documentElement.classList.contains('dark');
+            const textColor = isDark ? '#CBD5E1' : '#334155';
+            const gridColor = isDark ? 'rgba(148, 163, 184, 0.14)' : 'rgba(203, 213, 225, 0.65)';
+
+            // Destroy previous charts
+            Object.keys(state.charts).forEach(k => {
+                if (state.charts[k]) {
+                    state.charts[k].destroy();
+                    state.charts[k] = null;
+                }
+            });
+
+            // Chart 1: Quantité Coupée vs MO5 par Projet
+            state.charts.qteMo5 = new Chart(document.getElementById('chart-qte-mo5'), {
+                type: 'bar',
+                data: {
+                    labels,
+                    datasets: [
+                        {
+                            label: 'Quantité coupée',
+                            data: qteData,
+                            backgroundColor: '#2563EB',
+                            hoverBackgroundColor: '#1D4ED8',
+                            borderRadius: 6,
+                            maxBarThickness: 42
+                        },
+                        {
+                            label: 'MO5',
+                            data: mo5Data,
+                            backgroundColor: '#C53030',
+                            hoverBackgroundColor: '#9B2C2C',
+                            borderRadius: 6,
+                            maxBarThickness: 42
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: { mode: 'index', intersect: false },
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { color: textColor, usePointStyle: true, boxWidth: 10, padding: 16, font: { family: 'Inter', size: 12, weight: '600' } }
+                        },
+                        tooltip: {
+                            backgroundColor: '#0C1445',
+                            padding: 10,
+                            cornerRadius: 8,
+                            callbacks: {
+                                label: ctx => ` ${ctx.dataset.label}: ${formatInt(ctx.raw, false)}`
+                            }
+                        }
+                    },
+                    scales: {
+                        x: { grid: { display: false }, ticks: { color: textColor, font: { weight: '600' } } },
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: gridColor },
+                            ticks: { color: textColor, callback: v => formatInt(v, false) }
+                        }
+                    }
+                }
+            });
+
+            // Chart 2: Répartition du Stock par Projet
+            state.charts.stock = new Chart(document.getElementById('chart-stock'), {
+                type: 'bar',
+                data: {
+                    labels,
+                    datasets: [{
+                        label: 'Stock',
+                        data: stockData,
+                        backgroundColor: '#0F3B89',
+                        hoverBackgroundColor: '#1D4ED8',
+                        borderRadius: 6,
+                        maxBarThickness: 48
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#0C1445',
+                            padding: 10,
+                            cornerRadius: 8,
+                            callbacks: {
+                                label: ctx => ` Stock: ${formatInt(ctx.raw, false)}`
+                            }
+                        }
+                    },
+                    scales: {
+                        x: { grid: { display: false }, ticks: { color: textColor, font: { weight: '600' } } },
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: gridColor },
+                            ticks: { color: textColor, callback: v => formatInt(v, false) }
+                        }
+                    }
+                }
+            });
+
+            // Chart 3: Écart (Coupée vs MO5) par Projet (Horizontal Bar + DataLabels)
+            state.charts.ecart = new Chart(document.getElementById('chart-ecart'), {
+                type: 'bar',
+                data: {
+                    labels: [...labels].reverse(),
+                    datasets: [{
+                        label: 'Écart Cp vs MO5',
+                        data: [...ecartData].reverse(),
+                        backgroundColor: [...ecartData].reverse().map(v => v < 0 ? '#4F81BD' : '#10B981'),
+                        borderRadius: 5,
+                        maxBarThickness: 34
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    layout: { padding: { left: 10, right: 30 } },
+                    plugins: {
+                        legend: { display: false },
+                        datalabels: {
+                            display: true,
+                            color: '#FFFFFF',
+                            anchor: 'center',
+                            align: 'center',
+                            font: { family: 'Inter', weight: '700', size: 11 },
+                            formatter: v => formatInt(v, false)
+                        },
+                        tooltip: {
+                            backgroundColor: '#0C1445',
+                            padding: 10,
+                            cornerRadius: 8,
+                            callbacks: {
+                                label: ctx => ` Écart: ${formatInt(ctx.raw, false)}`
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: { color: gridColor },
+                            ticks: { color: textColor, callback: v => formatInt(v, false) }
+                        },
+                        y: {
+                            grid: { display: false },
+                            ticks: { color: textColor, font: { weight: '700' } }
+                        }
+                    }
+                }
+            });
+        }
+
+        // --- 4. Filters & Detail Table ---
+        function populateFilters() {
+            renderProjectPills();
+
+            const uniqueDates = [...new Set(state.rows.map(r => r.date).filter(Boolean))];
+            const dateSelect = document.getElementById('date-filter');
+            if (uniqueDates.length > 1) {
+                dateSelect.classList.remove('hidden');
+                dateSelect.innerHTML = `<option value="ALL">Toutes les dates</option>` +
+                    uniqueDates.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join('');
+                dateSelect.value = state.selectedDate;
+            } else {
+                dateSelect.classList.add('hidden');
+            }
+        }
+
+        function renderProjectPills() {
+            const projects = [...new Set(state.rows.map(r => r.projet))];
+            const container = document.getElementById('project-filter-pills');
+            const allPills = ['ALL', ...projects];
+
+            container.innerHTML = allPills.map(p => {
+                const active = state.selectedProject === p;
+                const label = p === 'ALL' ? 'Tous' : p;
+                return `<button onclick="setProjectFilter('${escapeHtml(p)}')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
+                    active
+                        ? 'bg-navy-900 dark:bg-blue-600 text-white shadow-sm'
+                        : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                }">${escapeHtml(label)}</button>`;
+            }).join('');
+        }
+
+        function setProjectFilter(projet) {
+            state.selectedProject = projet;
+            renderProjectPills();
+            renderDetailTable();
+        }
+
+        function handleDateFilter(dateVal) {
+            state.selectedDate = dateVal;
+            renderDetailTable();
+        }
+
+        function getFilteredDetailRows() {
+            const search = (document.getElementById('famille-search').value || '').toLowerCase().trim();
+            return state.rows.filter(r => {
+                if (state.selectedProject !== 'ALL' && r.projet !== state.selectedProject) return false;
+                if (state.selectedDate !== 'ALL' && r.date !== state.selectedDate) return false;
+                if (search && !r.famille.toLowerCase().includes(search) && !r.projet.toLowerCase().includes(search)) return false;
+                return true;
+            });
+        }
+
+        function renderDetailTable() {
+            const filtered = getFilteredDetailRows();
+            document.getElementById('detail-count-badge').textContent = `${filtered.length} ligne${filtered.length > 1 ? 's' : ''}`;
+
+            const tbody = document.getElementById('detail-tbody');
+            const tfoot = document.getElementById('detail-tfoot');
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="9" class="px-4 py-10 text-center text-slate-400">Aucune ligne ne correspond à votre recherche.</td></tr>`;
+                tfoot.innerHTML = '';
+                return;
+            }
+
+            const grouped = getProjectSummaries(filtered);
+            let html = '';
+
+            grouped.forEach(group => {
+                group.items.forEach((row, idx) => {
+                    const ecart = row.qte - row.mo5;
+                    html += `
+                        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                            <td class="px-3.5 py-2.5 text-center text-slate-600 dark:text-slate-300 whitespace-nowrap bg-slate-50/70 dark:bg-slate-900/50">${escapeHtml(row.date)}</td>
+                            <td class="px-3.5 py-2.5 text-center font-bold text-navy-900 dark:text-blue-300 whitespace-nowrap">${idx === 0 ? escapeHtml(row.projet) : ''}</td>
+                            <td class="px-3.5 py-2.5 font-semibold text-slate-800 dark:text-slate-100 whitespace-nowrap">${escapeHtml(row.famille)}</td>
+                            <td class="px-3.5 py-2.5 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">${formatInt(row.repere)}</td>
+                            <td class="px-3.5 py-2.5 text-right font-semibold text-slate-900 dark:text-white whitespace-nowrap">${formatInt(row.qte)}</td>
+                            <td class="px-3.5 py-2.5 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">${formatInt(row.mo5)}</td>
+                            <td class="px-3.5 py-2.5 text-right text-slate-700 dark:text-slate-200 whitespace-nowrap">${formatInt(row.stock)}</td>
+                            <td class="px-3.5 py-2.5 text-right whitespace-nowrap ${ecartCellClasses(ecart)}">${formatInt(ecart)}</td>
+                            <td class="px-3.5 py-2.5 text-right font-semibold text-slate-800 dark:text-slate-100 whitespace-nowrap">${formatPct(row.qte, row.mo5)}</td>
+                        </tr>
+                    `;
+                });
+
+                // Shaded Light-Blue Subtotal Row (for multi-row projects)
+                if (group.items.length > 1) {
+                    html += `
+                        <tr class="bg-blue-50/90 dark:bg-blue-950/40 border-t-2 border-navy-800/30 font-extrabold text-navy-950 dark:text-blue-100">
+                            <td class="px-3.5 py-2.5"></td>
+                            <td colspan="2" class="px-3.5 py-2.5 text-center whitespace-nowrap">Total ${escapeHtml(group.projet)}</td>
+                            <td class="px-3.5 py-2.5 text-right whitespace-nowrap">${formatInt(group.repere)}</td>
+                            <td class="px-3.5 py-2.5 text-right whitespace-nowrap">${formatInt(group.qte)}</td>
+                            <td class="px-3.5 py-2.5 text-right whitespace-nowrap">${formatInt(group.mo5)}</td>
+                            <td class="px-3.5 py-2.5 text-right whitespace-nowrap">${formatInt(group.stock)}</td>
+                            <td class="px-3.5 py-2.5 text-right whitespace-nowrap ${ecartCellClasses(group.ecart)}">${formatInt(group.ecart)}</td>
+                            <td class="px-3.5 py-2.5 text-right whitespace-nowrap">${formatPct(group.qte, group.mo5)}</td>
+                        </tr>
+                    `;
+                }
+            });
+
+            tbody.innerHTML = html;
+
+            const grand = getGrandTotals(filtered);
+            tfoot.innerHTML = `
+                <tr class="bg-navy-900 text-white font-extrabold">
+                    <td colspan="3" class="px-4 py-3.5 text-center uppercase tracking-wider">TOTAL GÉNÉRAL</td>
+                    <td class="px-3.5 py-3.5 text-right whitespace-nowrap">${formatInt(grand.repere, false)}</td>
+                    <td class="px-3.5 py-3.5 text-right whitespace-nowrap">${formatInt(grand.qte, false)}</td>
+                    <td class="px-3.5 py-3.5 text-right whitespace-nowrap">${formatInt(grand.mo5, false)}</td>
+                    <td class="px-3.5 py-3.5 text-right whitespace-nowrap">${formatInt(grand.stock, false)}</td>
+                    <td class="px-3.5 py-3.5 text-right whitespace-nowrap ${grand.ecart < 0 ? 'bg-red-100 text-red-800' : (grand.ecart > 0 ? 'bg-emerald-100 text-emerald-800' : '')}">${formatInt(grand.ecart, false)}</td>
+                    <td class="px-3.5 py-3.5 text-right whitespace-nowrap">${formatPct(grand.qte, grand.mo5)}</td>
+                </tr>
+            `;
+        }
+
+        // --- 5. Smart Excel Import (SheetJS) ---
+        function triggerImport() {
+            document.getElementById('excel-file-input').click();
+        }
+
+        function setupUploadListeners() {
+            const input = document.getElementById('excel-file-input');
+            input.addEventListener('change', e => {
+                if (e.target.files && e.target.files[0]) {
+                    handleExcelFile(e.target.files[0]);
+                    e.target.value = '';
+                }
+            });
+
+            const dropZone = document.getElementById('drop-zone');
+            ['dragenter', 'dragover'].forEach(ev => {
+                dropZone.addEventListener(ev, e => {
+                    e.preventDefault();
+                    dropZone.classList.add('drop-active');
+                });
+            });
+            ['dragleave', 'drop'].forEach(ev => {
+                dropZone.addEventListener(ev, e => {
+                    e.preventDefault();
+                    dropZone.classList.remove('drop-active');
+                });
+            });
+            dropZone.addEventListener('drop', e => {
+                const file = e.dataTransfer.files[0];
+                if (file) handleExcelFile(file);
+            });
+        }
+
+        function normalizeStr(s) {
+            return String(s || '')
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .trim();
+        }
+
+        function parseNum(v) {
+            if (typeof v === 'number') return isNaN(v) ? 0 : v;
+            const s = String(v || '').replace(/\s/g, '').replace(/,/g, '.').replace(/[^0-9.-]/g, '');
+            const n = parseFloat(s);
+            return isNaN(n) ? 0 : n;
+        }
+
+        function handleExcelFile(file) {
+            const ext = file.name.substring(file.name.lastIndexOf('.')).toLowerCase();
+            if (!['.xlsx', '.xls', '.csv'].includes(ext)) {
+                showToast('Format non supporté. Utilisez .xlsx, .xls ou .csv.', 'error');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = e => {
+                try {
+                    const data = new Uint8Array(e.target.result);
+                    const wb = XLSX.read(data, { type: 'array' });
+                    state.workbook = wb;
+                    state.sourceName = file.name;
+
+                    const pickerBox = document.getElementById('sheet-picker-box');
+                    const picker = document.getElementById('sheet-picker');
+                    picker.innerHTML = wb.SheetNames.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
+
+                    if (wb.SheetNames.length > 1) {
+                        pickerBox.classList.remove('hidden');
+                    } else {
+                        pickerBox.classList.add('hidden');
+                    }
+
+                    loadWorkbookSheet(wb.SheetNames[0], true);
+                } catch (err) {
+                    console.error(err);
+                    showToast('Erreur lors de la lecture du fichier Excel.', 'error');
+                }
+            };
+            reader.readAsArrayBuffer(file);
+        }
+
+        function loadWorkbookSheet(sheetName, switchToHome = false) {
+            if (!state.workbook) return;
+            const ws = state.workbook.Sheets[sheetName];
+            const matrix = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' });
+
+            // 1. Auto-detect header row
+            let headerIdx = -1;
+            for (let i = 0; i < Math.min(matrix.length, 25); i++) {
+                const rowNorm = matrix[i].map(normalizeStr);
+                const hasProjet = rowNorm.some(c => c.includes('projet'));
+                const hasMetric = rowNorm.some(c => c.includes('mo5') || c.includes('quantite') || c.includes('repere') || c.includes('stock'));
+                if (hasProjet && hasMetric) {
+                    headerIdx = i;
+                    break;
+                }
+            }
+
+            if (headerIdx === -1) {
+                showToast(`En-têtes non détectés dans « ${sheetName} ». Vérifiez les colonnes (Projet, Famille, MO5...).`, 'error');
+                return;
+            }
+
+            const headers = matrix[headerIdx].map(normalizeStr);
+            const idxDate = headers.findIndex(h => h.includes('date'));
+            const idxProjet = headers.findIndex(h => h.includes('projet'));
+            const idxFamille = headers.findIndex(h => h.includes('famille'));
+            const idxRepere = headers.findIndex(h => h.includes('repere'));
+            const idxQte = headers.findIndex(h => h.includes('quantite') || h.includes('coupee'));
+            const idxMo5 = headers.findIndex(h => h.includes('mo5'));
+            const idxStock = headers.findIndex(h => h.includes('stock'));
+
+            const parsedRows = [];
+            let lastDate = new Date().toLocaleDateString('fr-FR');
+            let lastProjet = '';
+
+            for (let i = headerIdx + 1; i < matrix.length; i++) {
+                const r = matrix[i];
+                if (!r || r.every(cell => String(cell).trim() === '')) continue;
+
+                // Skip Total / TOTAL GÉNÉRAL rows
+                const joined = r.map(normalizeStr).join(' ');
+                if (joined.includes('total')) continue;
+
+                let dateVal = idxDate >= 0 ? String(r[idxDate] || '').trim() : '';
+                if (dateVal) lastDate = dateVal;
+                else dateVal = lastDate;
+
+                let projetVal = idxProjet >= 0 ? String(r[idxProjet] || '').trim() : '';
+                if (projetVal) lastProjet = projetVal;
+                else projetVal = lastProjet;
+
+                const familleVal = idxFamille >= 0 ? String(r[idxFamille] || '').trim() : projetVal;
+                if (!projetVal && !familleVal) continue;
+
+                parsedRows.push({
+                    date: dateVal,
+                    projet: projetVal || 'Non défini',
+                    famille: familleVal || projetVal,
+                    repere: idxRepere >= 0 ? parseNum(r[idxRepere]) : 0,
+                    qte: idxQte >= 0 ? parseNum(r[idxQte]) : 0,
+                    mo5: idxMo5 >= 0 ? parseNum(r[idxMo5]) : 0,
+                    stock: idxStock >= 0 ? parseNum(r[idxStock]) : 0
+                });
+            }
+
+            if (parsedRows.length === 0) {
+                showToast(`Aucune ligne de données valide trouvée dans « ${sheetName} ».`, 'error');
+                return;
+            }
+
+            loadRows(parsedRows, `${state.sourceName} (${sheetName})`);
+            showToast(`${parsedRows.length} lignes importées depuis « ${sheetName} » !`, 'success');
+            if (switchToHome) switchTab('synthese');
+        }
+
+        // --- 6. Excel Export & Template Download ---
+        function buildExportRows(rows) {
+            return rows.map(r => {
+                const ecart = r.qte - r.mo5;
+                return {
+                    'Date': r.date,
+                    'Projet': r.projet,
+                    'Famille': r.famille,
+                    'Nbr Repère coupé': r.repere,
+                    'Quantité coupée': r.qte,
+                    'MO5': r.mo5,
+                    'Stock': r.stock,
+                    'Ecart Cp Vs Mo5': ecart,
+                    'Taux Réal. (%)': formatPct(r.qte, r.mo5)
+                };
+            });
+        }
+
+        function exportCurrentExcel() {
+            try {
+                const ws = XLSX.utils.json_to_sheet(buildExportRows(state.rows));
+                const wb = XLSX.utils.book_new();
+                XLSX.utils.book_append_sheet(wb, ws, 'Suivi_Production');
+                XLSX.writeFile(wb, 'Suivi_Production_Coupe_vs_MO5.xlsx');
+                showToast('Export Excel téléchargé avec succès !', 'success');
+            } catch (err) {
+                showToast('Erreur lors de l\'export Excel.', 'error');
+            }
+        }
+
+        function downloadTemplateExcel() {
+            try {
+                const ws = XLSX.utils.json_to_sheet(buildExportRows(DEFAULT_DATA));
+                const wb = XLSX.utils.book_new();
+                XLSX.utils.book_append_sheet(wb, ws, 'Suivi_Journalier');
+                XLSX.writeFile(wb, 'Modele_Suivi_Production_Coupe_MO5.xlsx');
+                showToast('Modèle Excel téléchargé !', 'success');
+            } catch (err) {
+                showToast('Erreur lors de la création du modèle.', 'error');
+            }
+        }
+
+        function restoreDemoData() {
+            document.getElementById('sheet-picker-box').classList.add('hidden');
+            state.workbook = null;
+            loadRows(DEFAULT_DATA, 'Données Exemple');
+            showToast('Données exemple (10/12/2026) restaurées.', 'info');
+            switchTab('synthese');
+        }
+    </script>
+
+</body></html>
